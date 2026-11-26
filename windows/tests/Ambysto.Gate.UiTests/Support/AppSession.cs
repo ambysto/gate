@@ -28,19 +28,25 @@ internal sealed class AppSession : IDisposable
         }
 
         Assert.IsNotNull(dir, "Ambysto.Gate.slnx not found above " + AppContext.BaseDirectory);
-        foreach (var configuration in new[] { "Release", "Debug" })
+
+        // The configuration the tests were built in, not a fixed order: gates build Release and then Debug, so a Debug suite
+        // must launch the Debug binary whose #if DEBUG flags (--pro, --update-qa) it is testing. The segment after "bin" is the
+        // configuration whatever the output layout adds below it (net10.0-…, win-x64).
+        var baseDir = AppContext.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+        var parts = baseDir.Split(new[] { Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar });
+        var binIndex = Array.LastIndexOf(parts, "bin");
+        var configuration = binIndex >= 0 && binIndex + 1 < parts.Length ? parts[binIndex + 1] : "Release";
+
+        foreach (var platform in new[] { "x64", string.Empty })
         {
-            foreach (var platform in new[] { "x64", string.Empty })
+            var candidate = Path.Combine(dir.FullName, "src", "Ambysto.Gate.App", "bin", platform, configuration, "net10.0-windows10.0.26100.0", "win-x64", "AmbystoGate.exe");
+            if (File.Exists(candidate))
             {
-                var candidate = Path.Combine(dir.FullName, "src", "Ambysto.Gate.App", "bin", platform, configuration, "net10.0-windows10.0.26100.0", "win-x64", "AmbystoGate.exe");
-                if (File.Exists(candidate))
-                {
-                    return candidate;
-                }
+                return candidate;
             }
         }
 
-        return Path.Combine(dir.FullName, "src", "Ambysto.Gate.App", "bin", "x64", "Release", "net10.0-windows10.0.26100.0", "win-x64", "AmbystoGate.exe");
+        return Path.Combine(dir.FullName, "src", "Ambysto.Gate.App", "bin", configuration, "net10.0-windows10.0.26100.0", "win-x64", "AmbystoGate.exe");
     }
 
     public static AppSession Start(params string[] arguments)
