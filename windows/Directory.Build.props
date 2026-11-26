@@ -1,0 +1,13 @@
+<Project>
+  <!-- Shared settings for Ambysto Gate on Windows. docs/spec/SPEC.md and the intent are the contract. -->
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <Deterministic>true</Deterministic>
+    <NoWarn>$(NoWarn);CA1515;CA1036;CA1707;CA1711;CA1720;CA1805;CA1822;CA1859;CA1869;CA1512;CA1305;CA1860;CA1861;CA2264;SYSLIB0057</NoWarn>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <RootNamespace>Ambysto.Gate.Core</RootNamespace>
+    <AssemblyName>Ambysto.Gate.Core</AssemblyName>
+    <Platforms>x64</Platforms>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Ambysto.Gate.Core.Tests" />
+    <InternalsVisibleTo Include="Ambysto.Gate.UiTests" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Ambysto.Kit.License" Version="0.3.0" />
+    <PackageReference Include="Ambysto.Kit.Process" Version="0.3.0" />
+    <PackageReference Include="Ambysto.Kit.Safety" Version="0.3.0" />
+  </ItemGroup>
+</Project>

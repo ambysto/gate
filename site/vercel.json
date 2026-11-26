@@ -1,0 +1,12 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/download/windows", "destination": "https://github.com/ambysto/ambysto-downloads/releases/download/windows-v0.1.1/AmbystoGate.msi", "permanent": false }
+  ],
+  "headers": [
+    {
+      "source": "/(img|fonts)/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    }
+  ]
+}

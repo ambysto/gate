@@ -1,0 +1,28 @@
+{
+  "stryker-config": {
+    "project": "Ambysto.Gate.Core.csproj",
+    "test-projects": [ "Ambysto.Gate.Core.Tests.csproj" ],
+    "test-case-filter": "TestCategory!=Console&TestCategory!=Admin&TestCategory!=ProDebug",
+    "mutate": [
+      "**/Decision/DecisionEngine.cs",
+      "**/Rules/RuleSelection.cs",
+      "**/Lists/EndpointList.cs",
+      "**/Trust/BuiltInTrust.cs",
+      "**/Filter/ChannelAuthorizer.cs"
+    ],
+    "ignore-mutations": [
+      "string"
+    ],
+    "ignore-methods": [
+      "ThrowIfNull",
+      "ThrowIfNullOrWhiteSpace",
+      "ThrowIfOutOfRange"
+    ],
+    "concurrency": 4,
+    "mutation-level": "Standard",
+    "coverage-analysis": "perTest",
+    "reporters": [ "json", "html", "cleartext" ],
+    "thresholds": { "high": 90, "low": 80, "break": 80 },
+    "additional-timeout": 20000
+  }
+}
